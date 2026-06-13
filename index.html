@@ -1,0 +1,676 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>資料組長工作回顧 README</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24313d;
+      --muted: #5f6f7e;
+      --line: #d8e1e8;
+      --paper: #f7fafc;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #e7f5f2;
+      --gold: #a16207;
+      --gold-soft: #fff7df;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --shadow: 0 14px 38px rgba(31, 45, 61, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      background: #1f2d3a;
+      color: #f8fbfd;
+    }
+
+    .brand {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .brand .eyebrow {
+      color: #a8d6ce;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 0;
+      color: #c9d7e2;
+      font-size: 14px;
+    }
+
+    nav {
+      display: grid;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #eaf2f8;
+      font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: rgba(255, 255, 255, 0.11);
+      outline: none;
+    }
+
+    main {
+      width: min(1120px, 100%);
+      padding: 38px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #115e59;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(31, 45, 61, 0.04);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    section {
+      margin: 34px 0;
+    }
+
+    section > h2 {
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      font-size: 28px;
+    }
+
+    article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 16px 0;
+      box-shadow: 0 8px 20px rgba(31, 45, 61, 0.04);
+    }
+
+    article h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #153646;
+    }
+
+    h4 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      color: #314252;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: 6px;
+    }
+
+    .warn {
+      border-left-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .info {
+      border-left-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #405263;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 36px 0 8px;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+      }
+
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main {
+        padding: 22px;
+      }
+
+      .grid,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="eyebrow">Handoff README</div>
+        <h1>資料組長工作回顧</h1>
+        <p>依暑假、跨學期、上學期、下學期整理目前已回想出的工作。</p>
+      </div>
+      <nav aria-label="頁面導覽">
+        <a href="#overview">總覽</a>
+        <a href="#summer">暑假／開學前</a>
+        <a href="#routine">跨學期固定</a>
+        <a href="#fall">上學期</a>
+        <a href="#spring">下學期</a>
+        <a href="#pending">待確認事項</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <h2>資料組長工作回顧 README</h2>
+        <p>這份文件把口述回想出的工作整理成資料組長工作回顧，特別保留現場流程、容易漏掉的提醒，以及之後需要先確認的事項。</p>
+        <div class="meta">
+          <span class="pill">整理日期：2026-06-14</span>
+          <span class="pill">分類：暑假／跨學期／上學期／下學期</span>
+        </div>
+      </header>
+
+      <section id="overview">
+        <h2>工作總覽</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>暑假／開學前</h3>
+            <ul>
+              <li>新生始業式</li>
+              <li>桃園教師研習支援</li>
+              <li>學習與處理公文</li>
+              <li>開學資料、特通網、新生名單、品格志工講義</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>跨學期／每月固定</h3>
+            <ul>
+              <li>每月教師慶生</li>
+              <li>每月生日學生禮物</li>
+              <li>青溪緣刊物</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>上學期</h3>
+            <ul>
+              <li>班親會、小鐵人、3Q 達人、特教月</li>
+              <li>資優嘉年華、寒假資優營隊、IEYI</li>
+              <li>資優班考試家長說明會、SEL 研習</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>下學期</h3>
+            <ul>
+              <li>畢業生資優成果展</li>
+              <li>資優畢業證書與證書夾</li>
+              <li>畢業典禮貴賓接待</li>
+              <li>資優新生線上說明會與報到</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="summer">
+        <h2>暑假／開學前</h2>
+        <article>
+          <h3>新生始業式</h3>
+          <ul>
+            <li>本處室主辦，新生穿制服參加。</li>
+            <li>校門口拍照，接著進入校內進行各處室介紹。</li>
+            <li>活動中安排魔術表演。</li>
+            <li>承辦人負責拍照紀錄，活動照片上傳至 NAS。</li>
+          </ul>
+          <div class="note">校門口照片通常是代表照，拍照設備的電量、容量與備用設備要先確認。</div>
+        </article>
+
+        <article>
+          <h3>桃園教師研習支援</h3>
+          <ul>
+            <li>暑假期間可能需支援桃園教師研習。</li>
+            <li>可能協助場地、報到、資料、便當、拍照或現場流程。</li>
+            <li>若在外部場地，要先確認交通、集合時間與支援內容。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>公文與開學前資料</h3>
+          <ul>
+            <li>暑假期間會開始學習或處理公文。</li>
+            <li>8 月新編班確定後，更新特通網內容。</li>
+            <li>處理 3Q 達人冠軍稿。</li>
+            <li>可進行新生名單分配。</li>
+            <li>需製作品格志工講義。</li>
+            <li>若有實習生，可協助行政支援與熟悉環境。</li>
+          </ul>
+          <div class="note">特通網不要太早更新，要等新編班資料確定；但編班確定後要盡快處理。</div>
+        </article>
+      </section>
+
+      <section id="routine">
+        <h2>跨學期／每月固定</h2>
+        <article>
+          <h3>每月教師慶生</h3>
+          <ul>
+            <li>每月月初，通常安排在週三晨會進行。</li>
+            <li>向徐小姐訂購蛋糕；徐小姐是蛋糕聯絡人。</li>
+            <li>蛋糕包含生日蛋糕、切片蛋糕、布丁蛋糕。</li>
+            <li>生日蛋糕給壽星，切片蛋糕每位老師一份，布丁蛋糕插蠟燭。</li>
+            <li>紅包由家長會提供，只發給當月壽星。</li>
+            <li>事前提醒家長會長出席，並確認生日快樂歌音檔與播放設備。</li>
+          </ul>
+          <h4>晨會流程</h4>
+          <ul>
+            <li>主任報告當月壽星，請壽星到台前。</li>
+            <li>播放生日快樂歌。</li>
+            <li>抽一位老師擔任許願代表，由許願代表說生日願望。</li>
+            <li>發放壽星紅包與生日蛋糕，切片蛋糕提供給每位老師。</li>
+          </ul>
+          <div class="note">會前要確認音樂、蠟燭、紅包、蛋糕都到位；布丁蛋糕記得插蠟燭。</div>
+        </article>
+
+        <article>
+          <h3>每月生日學生禮物</h3>
+          <ul>
+            <li>每月月初準備，通常星期二前完成。</li>
+            <li>星期二當天陳惠會來拿走。</li>
+            <li>確認當月生日學生名單與人數。</li>
+            <li>每份禮物內要放卡片。</li>
+          </ul>
+          <div class="note">卡片一定要放進學生生日禮物裡，很容易漏。</div>
+        </article>
+
+        <article>
+          <h3>青溪緣刊物</h3>
+          <ul>
+            <li>上學期一次，下學期一次。</li>
+            <li>下學期需趕在畢業典禮前完成，時程較緊。</li>
+            <li>彙整畢業生與在校生文章。</li>
+            <li>文章收齊後提供給廠商編排。</li>
+            <li>協助校稿、修正與印製相關作業。</li>
+          </ul>
+          <div class="note">下學期如果文章都收齊，可以早一點給廠商編排，越早進入校稿越穩。</div>
+        </article>
+      </section>
+
+      <section id="fall">
+        <h2>上學期</h2>
+        <article>
+          <h3>開學初班親會</h3>
+          <ul>
+            <li>本處室主辦。</li>
+            <li>發放班親會紀錄表。</li>
+            <li>發 Google 表單統計便當，便當由總務處協助，數量包含工作人員。</li>
+            <li>統計各班家長出席人數，以及需到活動中心統一看影片的人數。</li>
+            <li>當天跟著校長跑班，校長進班前先到下一班提醒大家拍手歡迎。</li>
+          </ul>
+          <div class="note">可能路線為一樓、幼兒園、搭電梯到最高樓，再逐層往下；實際仍需依校長安排確認。</div>
+        </article>
+
+        <article>
+          <h3>小鐵人比賽</h3>
+          <ul>
+            <li>黃烈火辦理。</li>
+            <li>招募有需要的學生參加。</li>
+            <li>學生完賽後才會獲得鞋子。</li>
+            <li>活動後確認完賽名單，協助鞋子發放或領取確認。</li>
+          </ul>
+          <div class="note">之前可能和領袖營相關；若領袖營停辦，流程會單純很多。</div>
+        </article>
+
+        <article>
+          <h3>3Q 達人徵稿</h3>
+          <ul>
+            <li>主辦單位是桃園市的學校。</li>
+            <li>對象可能是五年級或六年級，需再確認。</li>
+            <li>選出前三名，準備禮物。</li>
+            <li>安排前三名與校長合照。</li>
+            <li>將得獎作品送出去比賽。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>特教月活動</h3>
+          <ul>
+            <li>約 10 月或 11 月，實際日期依當年度規劃確認。</li>
+            <li>過往曾辦理謝坤山講座。</li>
+            <li>今年主任提到想找狗醫生相關活動或講座。</li>
+          </ul>
+          <div class="note">若是狗醫生活動，要確認過敏、害怕動物、場地動線與安全規範。</div>
+        </article>
+
+        <article>
+          <h3>資優班嘉年華擺攤</h3>
+          <ul>
+            <li>約 12 月，實際日期依當年度通知確認。</li>
+            <li>需要前往現場擺攤。</li>
+            <li>大約待一整個早上，下午即可離開。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>寒假資優營隊申請與辦理</h3>
+          <ul>
+            <li>本校辦理寒假資優營隊。</li>
+            <li>經費需向教育局申請。</li>
+            <li>留意公文、申請期限、補助項目與經費規定。</li>
+            <li>規劃課程、時間、地點、師資、對象與名額。</li>
+            <li>營隊後依規定整理成果、核銷或相關資料。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>IEYI 報名申請</h3>
+          <ul>
+            <li>主要是資優班學生參加。</li>
+            <li>留意當年度報名簡章或公文。</li>
+            <li>確認作品名稱、學生資料、指導老師資料。</li>
+            <li>期限內完成線上或紙本報名申請。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>資優班考試家長說明會</h3>
+          <ul>
+            <li>上學期辦理，時間需配合資優班考試／鑑定期程。</li>
+            <li>向家長說明考試流程、考試時間、重要期程與操作內容。</li>
+            <li>準備說明會簡報或操作資料。</li>
+          </ul>
+          <div class="note">操作內容要講清楚，避免家長後續一直詢問報名或系統問題。</div>
+        </article>
+
+        <article>
+          <h3>SEL 研習</h3>
+          <ul>
+            <li>地點在桃園高中。</li>
+            <li>主任負責邀請講師、聯繫講師、確認場地與報名人數。</li>
+            <li>承辦人協助準備場地、發放便當，視需要支援報到、簽到、拍照。</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>領袖營是否續辦</h3>
+          <ul>
+            <li>之前會外加領袖營，因此工作量較多。</li>
+            <li>目前聽說領袖營可能結束或不再辦理。</li>
+            <li>仍需於學年初確認是否真的停辦。</li>
+          </ul>
+          <div class="note warn">這是高影響待確認項目。若領袖營確定停辦，相關工作量會減少許多；若續辦，需另列完整活動流程。</div>
+        </article>
+      </section>
+
+      <section id="spring">
+        <h2>下學期</h2>
+        <article>
+          <h3>畢業生資優成果展</h3>
+          <ul>
+            <li>下學期辦理，通常安排在下午。</li>
+            <li>展期為星期二到星期六。</li>
+            <li>只有星期二開幕典禮當天需要全體資優生到齊。</li>
+            <li>通常會邀請附近里長、議員等地方人士。</li>
+            <li>需要製作海報與邀請卡，設計概念通常由畢業生發想。</li>
+          </ul>
+          <h4>開幕典禮流程</h4>
+          <ul>
+            <li>介紹來賓。</li>
+            <li>校長致詞。</li>
+            <li>老師說明／分享。</li>
+            <li>學生報告。</li>
+            <li>介紹資優課程。</li>
+            <li>參觀成果展示或作品。</li>
+          </ul>
+          <h4>分工</h4>
+          <ul>
+            <li>今年由主任主持。</li>
+            <li>承辦人準備給主持人使用的來賓介紹小單子。</li>
+            <li>承辦人活動當天負責拍照紀錄。</li>
+          </ul>
+          <div class="note">不要把星期二到星期六都通知成全體資優生到齊；全員只在星期二開幕典禮。</div>
+          <div class="note info">若邀請卡使用特殊材質，要提早提醒畢業生發想，並預留設計、修改、定稿、製作與送達時間。</div>
+        </article>
+
+        <article>
+          <h3>資優畢業生畢業證書與證書夾</h3>
+          <ul>
+            <li>畢業前準備。</li>
+            <li>由本處室自行印製資優畢業生畢業證書。</li>
+            <li>準備包著證書的證書夾。</li>
+            <li>確認學生姓名、班級等資料正確。</li>
+            <li>印製完成後，將證書放入證書夾。</li>
+          </ul>
+          <div class="note">學生姓名務必確認正確，尤其是特殊字、同音字或班級座號。</div>
+        </article>
+
+        <article>
+          <h3>畢業典禮貴賓接待</h3>
+          <ul>
+            <li>承辦人站在典禮會場門口迎接貴賓。</li>
+            <li>協助貴賓簽到、別胸花、引導座位。</li>
+            <li>準備貴賓名單／介紹小單子。</li>
+            <li>將教務處準備的畢業生概況 QR Code 貼在牆上。</li>
+          </ul>
+          <h4>座位方向</h4>
+          <ul>
+            <li>面對舞台的右側：學校單位的貴賓。</li>
+            <li>面對舞台的左側：外部貴賓，例如議員等。</li>
+          </ul>
+          <h4>主任站位</h4>
+          <ul>
+            <li>總務主任：校門口附近，協助迎賓、辨識與引導到校貴賓。</li>
+            <li>教務主任：2 樓門口，協助貴賓進入典禮會場動線。</li>
+            <li>輔導主任：司儀台前，協助現場流程與貴賓／司儀資訊確認。</li>
+          </ul>
+          <h4>處室分工</h4>
+          <ul>
+            <li>學務處：準備貴賓簽到表。</li>
+            <li>教務處：準備畢業生概況紙本與 QR Code。</li>
+            <li>承辦／接待人員：會場門口接待、簽到、胸花、引導座位、貼 QR Code。</li>
+          </ul>
+          <div class="note warn">一定要寫小單子，包含姓名、職稱、單位、是否到場、是否簽到、本人或代表出席、座位區域與介紹順序。</div>
+        </article>
+
+        <article>
+          <h3>資優新生線上說明會</h3>
+          <ul>
+            <li>下學期辦理，應安排在學生選填學校前。</li>
+            <li>目的為讓學生與家長更了解本校特色。</li>
+            <li>通常由資優畢業班老師主講。</li>
+            <li>介紹學校特色、資優班課程、學習安排、活動與成果。</li>
+          </ul>
+          <div class="note">會議連結與通知要提早發；若有家長提問，可整理常見問題，隔年沿用。</div>
+        </article>
+
+        <article>
+          <h3>資優新生報到</h3>
+          <ul>
+            <li>通常在輔導室報到。</li>
+            <li>報到時間可能與畢業生資優成果展接近或重疊。</li>
+            <li>向學生與家長介紹學校特色與資優班安排。</li>
+            <li>若與成果展重疊，可引導新生與家長參觀成果展。</li>
+          </ul>
+          <div class="note">報到與成果展同時進行時，要注意人力分配：輔導室需有人接待，成果展端也需有人引導或說明。</div>
+        </article>
+      </section>
+
+      <section id="pending">
+        <h2>待確認事項</h2>
+        <article>
+          <ul class="checklist">
+            <li>3Q 達人徵稿對象：五年級或六年級。</li>
+            <li>特教月實際月份：10 月或 11 月。</li>
+            <li>領袖營是否確定停辦。</li>
+            <li>小鐵人比賽是否仍與領袖營有連動。</li>
+            <li>資優班嘉年華擺攤實際日期與攤位需求。</li>
+            <li>寒假資優營隊當年度教育局申請期限與經費規定。</li>
+            <li>IEYI 當年度報名簡章、期限與送件方式。</li>
+            <li>畢業成果展邀請卡材質、製作廠商與定稿期限。</li>
+            <li>資優畢業證書是否需校長／主任簽名或蓋章。</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer>
+        工作回顧內容依口述回想整理；年度時程、公文規定、主辦單位與人員分工仍需依當年度通知確認。
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
